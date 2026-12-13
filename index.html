@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حكايتنا.. دودو ❤️</title>
+  <style>
+    :root { --accent:#ff4d6d; --muted:#ffd6e0; --text:#fff5f7; }
+    * { box-sizing:border-box; }
+    body {
+      min-height:100vh; margin:0; padding:20px 16px 50px;
+      font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
+      line-height:1.9; color:var(--text);
+      background:radial-gradient(circle at top right,#7c1338 0%,#4a0c22 48%,#14040a 100%);
+    }
+    .container { max-width:700px; margin:auto; }
+    .nav-tabs {
+      display:flex; justify-content:center; flex-wrap:wrap; gap:7px;
+      margin-bottom:22px; padding:8px; border-radius:999px;
+      background:rgba(0,0,0,.3); border:1px solid rgba(255,255,255,.18);
+    }
+    .tab-btn {
+      border:0; background:transparent; color:var(--muted);
+      padding:9px 14px; border-radius:999px; font-size:14px;
+      font-weight:700; cursor:pointer;
+    }
+    .tab-btn.active { background:linear-gradient(135deg,#ff4d6d,#d90429); color:#fff; }
+    .page { display:none; animation:fadeIn .35s ease; }
+    .page.active { display:block; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+    .card {
+      margin-bottom:20px; padding:28px 22px; border-radius:26px;
+      background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18);
+      box-shadow:0 22px 55px rgba(0,0,0,.42);
+    }
+    .hero { text-align:center; border-top:3px solid var(--accent); }
+    .badge {
+      display:inline-block; margin-bottom:12px; padding:5px 16px;
+      border-radius:999px; background:rgba(255,59,107,.22);
+      border:1px solid rgba(255,143,163,.4); color:var(--muted); font-size:13px;
+    }
+    h1 { margin:0 0 10px; font-size:26px; }
+    h2 { color:var(--muted); font-size:21px; }
+    .counter-box {
+      margin-top:16px; padding:12px 16px; border-radius:16px;
+      background:rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.14); color:var(--muted);
+    }
+    .counter-box strong { color:#ff9ebb; font-size:19px; }
+    .letter-text { white-space:pre-line; color:var(--text); }
+    .date-box {
+      margin-top:20px; padding:22px; border-radius:22px;
+      background:linear-gradient(135deg,rgba(255,59,107,.25),rgba(255,158,187,.12));
+      border:1px solid rgba(255,158,187,.35); text-align:center;
+    }
+    .big-date { font-size:26px; font-weight:800; color:var(--muted); }
+    .gallery { display:grid; grid-template-columns:1fr; gap:18px; }
+    @media (min-width:560px) { .gallery { grid-template-columns:repeat(2,1fr); } }
+    .photo-card {
+      min-height:220px; overflow:hidden; border-radius:20px;
+      background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,77,109,.18));
+      border:1px solid rgba(255,255,255,.15); padding:20px;
+      display:flex; align-items:center; justify-content:center; text-align:center;
+    }
+    .photo-card img { width:100%; max-height:350px; object-fit:cover; border-radius:14px; }
+    .photo-card:has(img[src=""]) { display:flex; }
+    .lyrics { padding:16px; border-radius:16px; background:rgba(0,0,0,.25); white-space:pre-line; }
+    .yt-btn {
+      display:inline-block; margin-top:10px; text-decoration:none;
+      background:linear-gradient(135deg,#ff3b6b,#c9184a); color:#fff;
+      padding:10px 18px; border-radius:999px; font-weight:700;
+    }
+    .page-controls { display:flex; gap:12px; margin-top:10px; }
+    .nav-action {
+      flex:1; border:0; border-radius:999px; padding:13px 20px;
+      font-size:15px; font-weight:700; cursor:pointer; color:#fff;
+      background:linear-gradient(135deg,#ff4d6d,#d90429);
+      box-shadow:0 10px 25px rgba(217,4,41,.35);
+    }
+    .nav-action.prev { background:rgba(255,255,255,.14); box-shadow:none; border:1px solid rgba(255,255,255,.22); }
+    .gift-msg {
+      display:none; margin-top:16px; padding:18px; border-radius:18px;
+      background:rgba(255,77,109,.22); border:1px solid rgba(255,158,187,.4); text-align:center;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <nav class="nav-tabs">
+    <button class="tab-btn active" onclick="showPage(0)">1. رسالتي ليكِ 💌</button>
+    <button class="tab-btn" onclick="showPage(1)">2. ذكرياتنا 🦆</button>
+    <button class="tab-btn" onclick="showPage(2)">3. صورنا 📸</button>
+    <button class="tab-btn" onclick="showPage(3)">4. الأغنية والخاتمة 🎵</button>
+  </nav>
+
+  <div class="page active" id="page-0">
+    <section class="card hero">
+      <div class="badge">رسالة خاصة إلى دودو ❤️</div>
+      <h1>إلى أغلى وأجمل ما في حياتي.. دودو</h1>
+      <p>أول يوم اتقابلنا فيه: <strong>12 / 2 / 2026</strong></p>
+      <div class="counter-box">من يوم 12/2/2026 لحد النهاردة عدّى <strong id="daysCount">...</strong> يوم على أجمل بداية ✨</div>
+    </section>
+    <section class="card">
+      <h2>💌 الكلام الأساسي</h2>
+      <p class="letter-text">انا حبيت اقولك يا دودو انك اغلي واحلي وارق حد في حياتي اجمل هديه ربنا باعتها ليه اجمل حاجه ربنا ادهالي انا مبسوط جدا من اني عرفت حد زيك والله اه انا فيا عيوب بس ربنا خلق لكل واحد عيب ولازم نتفاهم ونحب بعض ونتاقش ووعد وعد انا مش هزعلك تاني انتي مش عارفه انتي زعلك عندي ايه والله رغم ان انا بدايق من حاجات بقولك متعمليهاش والاقيكي عاملها بس بجد ربنا يعلم انا بحبك قد ايه بموت فيكي قد ايه انتي بنتي وحبيتي وصحبتي وكل حاجه ليا وحيات ربنا بس اكيد ما دام فيا عيوب انتي فيكي عيوب برضو وانا ليا طاقه وانتي ليكي طاقه ولازم نغير من بعض علشان بنحب بعض انا ماليش غيرك يا نور عيني وحيات ربنا ومهما حصل مينفعش تزعلي مني انتي عارفه ان انا عبيط بهبل وبتعصب من اقل حاجه هديني صحابيني اهتمي بيا واقعد لما تعرفي انا مالي حتي لو هتقعدي شهر عادي وانا هحاول اقلل برضو عصبيته والعبط الي بعمله بس والله بحاول بس الظروف الي مخليني كدا انتي متعرفيش انا بمر ب ايه وكمان بعدك عني ده كمان اكبر اذيه ليا وحيات ربنا انا بحبك اوي يا بنوتي يا غلي واحلي واحن بنوته عندي في الدنيا يا حبيبه بابا من جوه بحبك بحبك يا ضحضوحتي ❤️❤️❤️💋💋💋❤️❤️❤️</p>
+    </section>
+    <div class="page-controls"><button class="nav-action" onclick="showPage(1)">الصفحة التالية: ذكرياتنا ←</button></div>
+  </div>
+
+  <div class="page" id="page-1">
+    <section class="card">
+      <h2>🦆 تعالي نشوف حاجات حلوة نفتكرها يا بطتي</h2>
+      <p class="letter-text">تعالي نشوف حاجات حلوه نفتكرها يا بطتي
+
+فكره كل يوم كنا بنخرج فيه. فكره لما كنا بنقعد مبسوطين ونضحك ونتمص ونهزر 😂😂. فكره لما اقعدنا نلعب ونحكي لبعض. فكره الشوكلاته. فكره لما كنت بزعل وبتقعد تصالحيني. فكره يا دودو فكره يا دودو.</p>
+      <div class="date-box">
+        <div class="big-date">12 / 2 / 2026</div>
+        <p class="letter-text">تاريخ أول يوم اتقابلنا فيه، أجمل وأهم تاريخ عندي. هفضل فاكر الساعة والوقت واليوم اللي ربنا داني فيه أحلى هدية في حياتي، أحلى بنوتي وأحلى حد في الدنيا كلها يا أغلى وأحلى دودو. اليوم اللي عمره ما ينسى يا أحلى وأرق دودو في الدنيا.</p>
+      </div>
+    </section>
+    <div class="page-controls">
+      <button class="nav-action prev" onclick="showPage(0)">→ السابق</button>
+      <button class="nav-action" onclick="showPage(2)">التالي: صورنا ←</button>
+    </div>
+  </div>
+
+  <div class="page" id="page-2">
+    <section class="card">
+      <h2>📸 صور ذكرياتنا</h2>
+      <div class="gallery">
+        <div class="photo-card"><img src="photo1.jpg" alt="حبيبة بابا وبنوتي الغالية" onerror="this.remove(); this.parentElement.textContent='حبيبة بابا وبنوتي الغالية ❤️'"></div>
+        <div class="photo-card"><img src="photo2.jpg" alt="مكالمة وحشتيني" onerror="this.remove(); this.parentElement.textContent='حتى وإحنا بعاد 🤍'"></div>
+        <div class="photo-card"><img src="photo3.jpg" alt="أيامنا وخروجنا ولعبنا" onerror="this.remove(); this.parentElement.textContent='أيامنا وخروجنا ولعبنا 😂'"></div>
+        <div class="photo-card"><img src="photo4.jpg" alt="كل ضحكة وراها حكاية" onerror="this.remove(); this.parentElement.textContent='كل ضحكة وراها حكاية ✨'"></div>
+        <div class="photo-card"><img src="photo5.jpg" alt="ذكرى حلوة مع بعض" onerror="this.remove(); this.parentElement.textContent='ذكرى حلوة مع بعض ❤️'"></div>
+      </div>
+    </section>
+    <div class="page-controls">
+      <button class="nav-action prev" onclick="showPage(1)">→ السابق</button>
+      <button class="nav-action" onclick="showPage(3)">التالي: الأغنية والخاتمة ←</button>
+    </div>
+  </div>
+
+  <div class="page" id="page-3">
+    <section class="card">
+      <h2>🎵 أغنية عمرو دياب</h2>
+      <h3>عمرو دياب — يا أجمل عيون (برج الحوت)</h3>
+      <audio controls preload="none"><source src="song.mp3" type="audio/mpeg"></audio>
+      <a class="yt-btn" href="https://www.youtube.com/watch?v=HcodxmdesfY" target="_blank" rel="noopener noreferrer">تشغيل على YouTube</a>
+      <div class="lyrics">يا أجمل عيون وأحلى عيون، صحيتي ليل العاشقين
+صحيتي الشوق من غير ميعاد، وسافرتي لآخر البلاد
+والله بحبك موت وأحب برج الحوت، وأعشق تفاصيلك ضحك وبكي وسكوت
+لإنك الدنيا واللي يفوت يفوت</div>
+    </section>
+    <section class="card">
+      <h2>❤️ الخاتمة</h2>
+      <p class="letter-text">حقك عليا ومتزعليش مني يا نور عيني كل ده وقت زعل ووقت عصبيه والله بس انتي عارفه ان معما حصل ومهم جرا انتي هتفضلي في قلبي وهفضل احبك لغايه ما اموت والله يا نور عيني يا احلي حاجه حصلتي في الدنيا كلها بحبك يا دودو بحبك يا اغلي حد في الدنيا وسامحيني يا دودو وانسي اي موقف وحش حصل يا بطتي واستحمليني انا والله ماليش غيرك اقسم بالله حقك عليا يا نور عيني يا ضحضوحتي ❤️❤️❤️💋💋💋💋❤️❤️❤️🥰🥰🥰🥰❤️❤️❤️</p>
+      <button class="nav-action" style="width:100%;margin-top:16px" onclick="document.getElementById('giftMsg').style.display='block'">دوسي هنا يا دودو ❤️✨</button>
+      <div class="gift-msg" id="giftMsg">مهما زعلنا أو اتعصبنا أو حصل أي حاجة، هتفضلي دايماً أغلى وأجمل حاجة في حياتي يا دودو.. بحبك قد الدنيا وأكتر ❤️🦆</div>
+    </section>
+    <div class="page-controls">
+      <button class="nav-action prev" onclick="showPage(2)">→ السابق: صورنا</button>
+      <button class="nav-action" onclick="showPage(0)">الرجوع للبداية ↺</button>
+    </div>
+  </div>
+</div>
+<script>
+  function showPage(index) {
+    document.querySelectorAll('.page').forEach((p,i)=>p.classList.toggle('active',i===index));
+    document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',i===index));
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  const startDate=new Date(2026,1,12);
+  const now=new Date();
+  const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const days=Math.max(0,Math.floor((today-startDate)/(1000*60*60*24)));
+  document.getElementById('daysCount').textContent=days.toLocaleString('ar-EG');
+</script>
+</body>
+</html>
