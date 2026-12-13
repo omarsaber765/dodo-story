@@ -20,14 +20,30 @@
     .container { max-width:700px; margin:auto; position:relative; z-index:2; }
     .floating-decor {
       position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden;
-      opacity:.34; font-size:22px;
+      font-size:24px;
     }
-    .floating-decor span { position:absolute; animation:floatHeart 9s ease-in-out infinite; }
-    .floating-decor span:nth-child(1) { top:8%; right:4%; }
-    .floating-decor span:nth-child(2) { top:24%; left:5%; animation-delay:-3s; }
-    .floating-decor span:nth-child(3) { bottom:18%; right:8%; animation-delay:-6s; }
-    .floating-decor span:nth-child(4) { bottom:7%; left:9%; animation-delay:-2s; }
-    @keyframes floatHeart { 50% { transform:translateY(-18px) rotate(8deg); } }
+    .floating-decor span {
+      position:absolute; bottom:-60px; opacity:0;
+      animation:floatUp 13s linear infinite;
+      filter:drop-shadow(0 3px 8px rgba(255,77,109,.45));
+    }
+    .floating-decor span:nth-child(1) { left:5%; animation-delay:0s; }
+    .floating-decor span:nth-child(2) { left:18%; animation-delay:4s; animation-duration:16s; }
+    .floating-decor span:nth-child(3) { left:31%; animation-delay:8s; }
+    .floating-decor span:nth-child(4) { left:44%; animation-delay:2s; animation-duration:15s; }
+    .floating-decor span:nth-child(5) { left:57%; animation-delay:6s; }
+    .floating-decor span:nth-child(6) { left:70%; animation-delay:10s; animation-duration:17s; }
+    .floating-decor span:nth-child(7) { left:83%; animation-delay:3s; }
+    .floating-decor span:nth-child(8) { left:94%; animation-delay:7s; animation-duration:15s; }
+    @keyframes floatUp {
+      0% { transform:translateY(0) rotate(-12deg) scale(.75); opacity:0; }
+      12% { opacity:.7; }
+      88% { opacity:.65; }
+      100% { transform:translateY(-115vh) rotate(18deg) scale(1.15); opacity:0; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; }
+    }
     .nav-tabs {
       display:flex; justify-content:center; flex-wrap:wrap; gap:7px;
       margin-bottom:22px; padding:8px; border-radius:999px;
@@ -94,6 +110,18 @@
       background:linear-gradient(135deg,#ff6d91,#d90429); color:white; font-size:21px; cursor:pointer;
       box-shadow:0 10px 24px rgba(217,4,41,.38);
     }
+    .music-prompt {
+      position:fixed; z-index:5; bottom:14px; left:50%; transform:translateX(-50%);
+      display:flex; align-items:center; gap:12px; width:min(440px,calc(100% - 24px));
+      padding:10px 12px 10px 16px; border-radius:999px;
+      background:rgba(38,5,17,.92); border:1px solid rgba(255,158,187,.5);
+      box-shadow:0 12px 35px rgba(0,0,0,.4); backdrop-filter:blur(12px);
+    }
+    .music-prompt span { flex:1; font-size:13px; color:var(--muted); }
+    .music-prompt button {
+      border:0; border-radius:999px; padding:9px 15px; color:#fff; font-weight:700;
+      background:linear-gradient(135deg,#ff4d6d,#d90429); cursor:pointer; white-space:nowrap;
+    }
     .yt-btn {
       display:inline-block; margin-top:10px; text-decoration:none;
       background:linear-gradient(135deg,#ff3b6b,#c9184a); color:#fff;
@@ -115,7 +143,8 @@
 </head>
 <body>
   <div class="floating-decor" aria-hidden="true">
-    <span>🌹</span><span>❤️</span><span>💕</span><span>🌹</span>
+    <span>🌹</span><span>❤️</span><span>🌸</span><span>💕</span>
+    <span>🌹</span><span>💖</span><span>🌷</span><span>❤️</span>
   </div>
 <div class="container">
   <nav class="nav-tabs">
@@ -199,6 +228,10 @@
     </div>
   </div>
 </div>
+<div class="music-prompt" id="musicPrompt" role="status">
+  <span id="musicStatus">بحاول أشغّل الأغنية ❤️</span>
+  <button id="musicPromptButton" type="button">▶ تشغيل الأغنية</button>
+</div>
 <script>
   function showPage(index) {
     document.querySelectorAll('.page').forEach((p,i)=>p.classList.toggle('active',i===index));
@@ -208,21 +241,52 @@
 
   const loveSong=document.getElementById('loveSong');
   const musicToggle=document.getElementById('musicToggle');
+  const musicStatus=document.getElementById('musicStatus');
+  const musicPromptButton=document.getElementById('musicPromptButton');
+
   function syncMusicButton() {
-    musicToggle.textContent=loveSong.paused?'▶':'❚❚';
-    musicToggle.setAttribute('aria-label',loveSong.paused?'تشغيل الأغنية':'إيقاف الأغنية');
+    const playing=!loveSong.paused;
+    musicToggle.textContent=playing?'❚❚':'▶';
+    musicToggle.setAttribute('aria-label',playing?'إيقاف الأغنية':'تشغيل الأغنية');
+    musicPromptButton.textContent=playing?'❚❚ إيقاف الأغنية':'▶ تشغيل الأغنية';
+    musicStatus.textContent=playing?'الأغنية شغالة ❤️':'اضغط لتشغيل الأغنية 🌹';
   }
-  musicToggle.addEventListener('click',async()=>{
+
+  async function toggleMusic() {
+    let playFailed=false;
     if(loveSong.paused) {
-      try { await loveSong.play(); } catch(e) {}
+      try {
+        await loveSong.play();
+      } catch {
+        playFailed=true;
+      }
     } else {
       loveSong.pause();
     }
     syncMusicButton();
-  });
+    if(playFailed) musicStatus.textContent='المتصفح منع التشغيل التلقائي — اضغط تشغيل 🎵';
+  }
+
+  musicToggle.addEventListener('click',toggleMusic);
+  musicPromptButton.addEventListener('click',toggleMusic);
   loveSong.addEventListener('play',syncMusicButton);
   loveSong.addEventListener('pause',syncMusicButton);
   loveSong.addEventListener('ended',syncMusicButton);
+  loveSong.addEventListener('error',()=>{
+    musicStatus.textContent='تعذر تحميل الأغنية، حاول مرة أخرى';
+  });
+
+  loveSong.play().catch(()=>{
+    musicStatus.textContent='المتصفح منع التشغيل التلقائي — اضغط تشغيل 🎵';
+  });
+  document.addEventListener('pointerdown',(event)=>{
+    if(event.target.closest('#musicPromptButton,#musicToggle')) return;
+    if(loveSong.paused) toggleMusic();
+  },{once:true});
+  document.addEventListener('keydown',(event)=>{
+    if(event.target instanceof Element && event.target.closest('button,a,audio')) return;
+    if(loveSong.paused) toggleMusic();
+  },{once:true});
 
   const startDate=new Date(2026,1,12);
   const now=new Date();
