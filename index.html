@@ -11,9 +11,23 @@
       min-height:100vh; margin:0; padding:20px 16px 50px;
       font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
       line-height:1.9; color:var(--text);
-      background:radial-gradient(circle at top right,#7c1338 0%,#4a0c22 48%,#14040a 100%);
+      background:
+        radial-gradient(circle at 15% 12%,rgba(255,158,187,.18),transparent 20rem),
+        radial-gradient(circle at 85% 70%,rgba(255,77,109,.12),transparent 24rem),
+        radial-gradient(circle at top right,#7c1338 0%,#4a0c22 48%,#14040a 100%);
+      background-attachment:fixed;
     }
-    .container { max-width:700px; margin:auto; }
+    .container { max-width:700px; margin:auto; position:relative; z-index:2; }
+    .floating-decor {
+      position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden;
+      opacity:.34; font-size:22px;
+    }
+    .floating-decor span { position:absolute; animation:floatHeart 9s ease-in-out infinite; }
+    .floating-decor span:nth-child(1) { top:8%; right:4%; }
+    .floating-decor span:nth-child(2) { top:24%; left:5%; animation-delay:-3s; }
+    .floating-decor span:nth-child(3) { bottom:18%; right:8%; animation-delay:-6s; }
+    .floating-decor span:nth-child(4) { bottom:7%; left:9%; animation-delay:-2s; }
+    @keyframes floatHeart { 50% { transform:translateY(-18px) rotate(8deg); } }
     .nav-tabs {
       display:flex; justify-content:center; flex-wrap:wrap; gap:7px;
       margin-bottom:22px; padding:8px; border-radius:999px;
@@ -32,6 +46,7 @@
       margin-bottom:20px; padding:28px 22px; border-radius:26px;
       background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18);
       box-shadow:0 22px 55px rgba(0,0,0,.42);
+      backdrop-filter:blur(10px);
     }
     .hero { text-align:center; border-top:3px solid var(--accent); }
     .badge {
@@ -60,10 +75,25 @@
       background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,77,109,.18));
       border:1px solid rgba(255,255,255,.15); padding:20px;
       display:flex; align-items:center; justify-content:center; text-align:center;
+      transition:transform .25s ease,box-shadow .25s ease;
     }
-    .photo-card img { width:100%; max-height:350px; object-fit:cover; border-radius:14px; }
+    .photo-card:hover { transform:translateY(-4px); box-shadow:0 16px 35px rgba(255,77,109,.18); }
+    .photo-card img { width:100%; max-height:350px; object-fit:cover; border-radius:14px; box-shadow:0 10px 22px rgba(0,0,0,.25); }
     .photo-card:has(img[src=""]) { display:flex; }
     .lyrics { padding:16px; border-radius:16px; background:rgba(0,0,0,.25); white-space:pre-line; }
+    .music-card { text-align:center; }
+    .music-card h2,.music-card h3 { margin-top:0; }
+    .music-player {
+      display:flex; align-items:center; gap:10px; margin:14px 0;
+      padding:12px; border-radius:18px;
+      background:rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.16);
+    }
+    .music-player audio { flex:1; min-width:0; height:42px; }
+    .music-toggle {
+      width:54px; height:54px; flex:0 0 54px; border-radius:50%; border:1px solid rgba(255,255,255,.3);
+      background:linear-gradient(135deg,#ff6d91,#d90429); color:white; font-size:21px; cursor:pointer;
+      box-shadow:0 10px 24px rgba(217,4,41,.38);
+    }
     .yt-btn {
       display:inline-block; margin-top:10px; text-decoration:none;
       background:linear-gradient(135deg,#ff3b6b,#c9184a); color:#fff;
@@ -84,6 +114,9 @@
   </style>
 </head>
 <body>
+  <div class="floating-decor" aria-hidden="true">
+    <span>🌹</span><span>❤️</span><span>💕</span><span>🌹</span>
+  </div>
 <div class="container">
   <nav class="nav-tabs">
     <button class="tab-btn active" onclick="showPage(0)">1. رسالتي ليكِ 💌</button>
@@ -141,10 +174,13 @@
   </div>
 
   <div class="page" id="page-3">
-    <section class="card">
+    <section class="card music-card">
       <h2>🎵 أغنية عمرو دياب</h2>
       <h3>عمرو دياب — يا أجمل عيون (برج الحوت)</h3>
-      <audio controls preload="none"><source src="song.mp3" type="audio/mpeg"></audio>
+      <div class="music-player">
+        <button class="music-toggle" id="musicToggle" type="button" aria-label="تشغيل الأغنية">▶</button>
+        <audio id="loveSong" controls preload="metadata"><source src="song.mp3" type="audio/mpeg"></audio>
+      </div>
       <a class="yt-btn" href="https://www.youtube.com/watch?v=HcodxmdesfY" target="_blank" rel="noopener noreferrer">تشغيل على YouTube</a>
       <div class="lyrics">يا أجمل عيون وأحلى عيون، صحيتي ليل العاشقين
 صحيتي الشوق من غير ميعاد، وسافرتي لآخر البلاد
@@ -169,6 +205,25 @@
     document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',i===index));
     window.scrollTo({top:0,behavior:'smooth'});
   }
+
+  const loveSong=document.getElementById('loveSong');
+  const musicToggle=document.getElementById('musicToggle');
+  function syncMusicButton() {
+    musicToggle.textContent=loveSong.paused?'▶':'❚❚';
+    musicToggle.setAttribute('aria-label',loveSong.paused?'تشغيل الأغنية':'إيقاف الأغنية');
+  }
+  musicToggle.addEventListener('click',async()=>{
+    if(loveSong.paused) {
+      try { await loveSong.play(); } catch(e) {}
+    } else {
+      loveSong.pause();
+    }
+    syncMusicButton();
+  });
+  loveSong.addEventListener('play',syncMusicButton);
+  loveSong.addEventListener('pause',syncMusicButton);
+  loveSong.addEventListener('ended',syncMusicButton);
+
   const startDate=new Date(2026,1,12);
   const now=new Date();
   const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
